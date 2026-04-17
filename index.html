@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- Prevents mobile browsers from auto-zooming on input focus -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+
+    <!-- Primary metadata -->
+    <title>Pro Athletes IL — Elite Soccer Performance Platform</title>
+    <meta name="description" content="Elite soccer performance platform for coaches and athletes. Manage training programs, track progress, and analyze performance." />
+    <meta name="theme-color" content="#0d1f42" />
+
+    <!-- Open Graph (social sharing) -->
+    <meta property="og:title" content="Pro Athletes IL" />
+    <meta property="og:description" content="Elite Soccer Performance Platform" />
+    <meta property="og:type" content="website" />
+
+    <!-- Favicon (SVG works in all modern browsers) -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Preconnect to Google Fonts for Inter typeface -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* ── Reset & base ─────────────────────────────────────────────── */
+      *, *::before, *::after { box-sizing: border-box; }
+      html, body, #root {
+        margin: 0;
+        padding: 0;
+        min-height: 100%;
+        /* Smooth scrolling + momentum on iOS */
+        -webkit-overflow-scrolling: touch;
+      }
+      body {
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: #f0f5ff;
+        /* Prevent text-size adjustment on rotation (iOS) */
+        -webkit-text-size-adjust: 100%;
+      }
+      /* Hide browser focus ring on mouse click, show on keyboard nav */
+      *:focus:not(:focus-visible) { outline: none; }
+      *:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+      /* Smooth scrollbars */
+      ::-webkit-scrollbar { width: 6px; height: 6px; }
+      ::-webkit-scrollbar-track { background: transparent; }
+      ::-webkit-scrollbar-thumb { background: #dbeafe; border-radius: 3px; }
+      ::-webkit-scrollbar-thumb:hover { background: #93c5fd; }
+      /* Loading splash shown until React mounts */
+      #splash {
+        position: fixed;
+        inset: 0;
+        background: linear-gradient(135deg, #060f1e 0%, #0d1f42 50%, #0a1a35 100%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        z-index: 9999;
+        transition: opacity 0.4s ease;
+      }
+      #splash.fade { opacity: 0; pointer-events: none; }
+      #splash svg { animation: pulse 1.5s ease-in-out infinite; }
+      #splash p { color: #93c5fd; font-size: 14px; font-weight: 500; margin: 0; }
+      @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.5} }
+    </style>
+  </head>
+  <body>
+    <!-- Loading splash (removed once React mounts) -->
+    <div id="splash">
+      <svg width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="30" cy="30" r="28" stroke="#2563eb" stroke-width="2.5" fill="none" opacity="0.4"/>
+        <path d="M30 10 L36 24 L52 24 L39 33 L44 47 L30 38 L16 47 L21 33 L8 24 L24 24 Z" fill="#2563eb" opacity="0.8"/>
+      </svg>
+      <p>Loading Pro Athletes IL…</p>
+    </div>
+
+    <!-- React root -->
+    <div id="root"></div>
+
+    <!-- Remove splash once React hydrates -->
+    <script>
+      (function () {
+        var observer = new MutationObserver(function () {
+          var root = document.getElementById("root");
+          if (root && root.children.length > 0) {
+            var splash = document.getElementById("splash");
+            if (splash) {
+              splash.classList.add("fade");
+              setTimeout(function () { splash.remove(); }, 450);
+            }
+            observer.disconnect();
+          }
+        });
+        observer.observe(document.getElementById("root"), { childList: true });
+      })();
+    </script>
+
+    <!-- Vite entry point -->
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
